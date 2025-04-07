@@ -3,7 +3,8 @@
 First, configure [[https://github.com/karthink/gptel][gptel]] to use an AI model that can call tools, such as Claude. Then, configure the desired MCP server. For example, let's use the [[https://github.com/modelcontextprotocol/servers/tree/main/src/fetch][fetch]] MCP server, which can retrieve web content and convert it to markdown.
 
 Refer to the [[https://github.com/modelcontextprotocol/servers/tree/main/src/fetch#configuration][official documentation]] to configure the server you want to start.
-[[file:img/fetch_config.png]]
+[[img/fetch_config.png]]
+
 This configuration matches the official one. The first parameter is the name of the MCP server, the second is the command, and the last is the arguments.
 
 #+begin_src emacs-lisp
@@ -13,7 +14,7 @@ This configuration matches the official one. The first parameter is the name of 
 #+end_src
 * Start
 Use the command =mcp-hub= to launch the server management interface, or use =mcp-hub-start-all-server= to start all configured MCP servers.
-[[file:img/mcp_hub_fetch.png]]
+[[img/mcp_hub_fetch.png]]
 * Register tool
 To integrate with =gptel=, you can use the following functions. This function generates a list of tools in the =gptel= tool format and registers them with =gptel=, so =gptel= knows which tools it can call.
 #+begin_src elisp
@@ -25,7 +26,7 @@ To integrate with =gptel=, you can use the following functions. This function ge
                          tool))
               tools)))
 #+end_src
-[[file:img/gptel_tool_config.png]]
+[[img/gptel_tool_config.png]]
 After running this function, you will see the registered MCP tools in the =gptel= tool menu.
 * Activate tools
 There are currently two methods. The first is to use the =gptel-menu= in =gptel= to activate tools. The second is to use the following functions to activate or deactivate all MCP tools.
@@ -56,7 +57,7 @@ There are currently two methods. The first is to use the =gptel-menu= in =gptel=
                                         gptel-tools))))
               tools)))
 #+end_src
-[[file:img/gptel_fetch_active.png]]
+[[img/gptel_fetch_active.png]]
 * Use tool
-[[file:img/use_tool.png]]
+[[img/use_tool.png]]
 Once activated, you can proceed with normal AI conversations. During this process, the AI will decide whether to use tools to retrieve information.
