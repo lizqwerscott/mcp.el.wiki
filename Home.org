@@ -1,0 +1,3 @@
+Welcome to the mcp.el wiki!
+* QuickStart
+[[file:quickstart.org][quickstart]] [[file:quickstart_zh.org][快速使用]]
